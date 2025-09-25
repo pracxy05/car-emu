@@ -1,0 +1,342 @@
+/* public/css/styles.css */
+
+/* --- GENERAL NEON THEME STYLES --- */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  background: #0d0d1a; /* Very dark background for neon contrast */
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden; /* Prevent scrollbars from glow effects */
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('racing-bg.jpg') no-repeat center center/cover;
+  backdrop-filter: blur(5px);
+  z-index: -1;
+  animation: neonBackgroundPulse 8s infinite alternate;
+}
+
+.wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- CARD COMPONENT --- */
+.card {
+  background: rgba(10, 20, 30, 0.7);
+  padding: 30px;
+  border-radius: 25px;
+  text-align: center;
+  width: 90%;
+  max-width: 450px;
+  border: 2px solid #00f2ff;
+  box-shadow: 0 0 25px #00f2ff, 0 0 50px #ff00ff;
+  backdrop-filter: blur(10px);
+  animation: formGlow 3s infinite alternate;
+}
+
+.title {
+  font-size: 3.8rem;
+  margin-bottom: 10px;
+  font-weight: 800;
+  color: #ff00ff;
+  text-shadow: 0 0 15px #ff00ff, 0 0 25px #ff00ff;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  border-bottom: 3px solid #ff00ff;
+  padding-bottom: 8px;
+}
+
+.subtitle {
+  margin-bottom: 30px;
+  font-size: 1.4rem;
+  color: #00ff00;
+  text-shadow: 0 0 10px #00ff00;
+  letter-spacing: 1.5px;
+}
+
+.highlight {
+  color: #ffcc00;
+  font-weight: 700;
+  text-shadow: 0 0 8px #ffcc00, 0 0 15px rgba(255, 204, 0, 0.7);
+}
+
+.status-box {
+  background: rgba(0, 255, 0, 0.2);
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid #00ff00;
+  color: #00ff00;
+  text-shadow: 0 0 5px #00ff00;
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.buttons {
+  margin: 15px 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* --- BUTTON STYLES --- */
+.btn {
+  display: inline-block;
+  padding: 15px 30px;
+  margin: 0;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  border: none;
+}
+
+.btn::before { /* Neon border effect */
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0);
+  transition: all 0.3s ease-in-out;
+  pointer-events: none;
+}
+.btn:hover::before {
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.6);
+}
+
+.btn.pay {
+  background: linear-gradient(135deg, #ff00ff, #8e008e);
+  color: #fff;
+  text-shadow: 0 0 5px #fff, 0 0 10px #ff00ff;
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.7), 0 0 25px rgba(255, 0, 255, 0.5);
+  animation: pulse 2s infinite ease-in-out, neonPulsePink 2s infinite alternate;
+}
+.btn.pay:hover { 
+  transform: scale(1.08); 
+  background: linear-gradient(135deg, #d400d4, #6a006a); 
+  box-shadow: 0 0 20px rgba(255, 0, 255, 1), 0 0 40px rgba(255, 0, 255, 0.8);
+}
+
+.btn.play {
+  background: linear-gradient(135deg, #00ffff, #008b8b);
+  color: #fff;
+  text-shadow: 0 0 5px #fff, 0 0 10px #00ffff;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.7), 0 0 25px rgba(0, 255, 255, 0.5);
+  animation: pulse 2s infinite ease-in-out, neonPulseCyan 2s infinite alternate;
+}
+.btn.play:hover { 
+  transform: scale(1.08); 
+  background: linear-gradient(135deg, #00cdcd, #006868); 
+  box-shadow: 0 0 20px rgba(0, 255, 255, 1), 0 0 40px rgba(0, 255, 255, 0.8);
+}
+
+.btn.txn {
+  background: linear-gradient(135deg, #ffcc00, #b38f00);
+  color: #222;
+  text-shadow: none;
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.7);
+}
+.btn.txn:hover {
+  background: linear-gradient(135deg, #e6b800, #997300);
+  box-shadow: 0 0 20px rgba(255, 204, 0, 1);
+  transform: scale(1.05);
+}
+
+.btn.home {
+  background: linear-gradient(135deg, #00ff00, #008000);
+  color: #fff;
+  text-shadow: 0 0 5px #fff, 0 0 10px #00ff00;
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.7);
+}
+.btn.home:hover { 
+  transform: scale(1.05); 
+  background: linear-gradient(135deg, #00cc00, #006400); 
+  box-shadow: 0 0 20px rgba(0, 255, 0, 1);
+}
+
+/* --- TRANSACTION TABLE --- */
+.txn-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  background: rgba(10, 20, 30, 0.8);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.txn-table th, .txn-table td {
+  border: 1px solid #00f2ff;
+  padding: 12px;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 0 5px #fff;
+}
+.txn-table th {
+  background: rgba(0, 255, 255, 0.1);
+  color: #00f2ff;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+.txn-table td {
+  background: rgba(10, 20, 30, 0.8);
+}
+.txn-table tr:hover td {
+  background: rgba(0, 255, 255, 0.05);
+}
+
+/* --- FOOTER --- */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: transparent;
+  font-size: 0.9rem;
+  color: #00f2ff;
+  text-shadow: 0 0 8px #00f2ff;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- MENU DROPDOWN & TOP-LEFT CONTROLS --- */
+.top-left-controls {
+  position: fixed;
+  top: 25px;
+  left: 25px;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 30px; /* Aligned buttons with proper spacing */
+}
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(10, 20, 30, 0.9);
+  border: 1px solid #00f2ff;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+  min-width: 220px;
+  animation: neonFadeIn 0.4s ease-in-out;
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
+.dropdown-content a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: rgba(50, 60, 70, 0.7);
+  border-radius: 15px;
+  color: #00f2ff;
+  text-shadow: 0 0 8px #00f2ff;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: left;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.dropdown-content a:hover {
+  background: rgba(70, 80, 90, 0.9);
+  transform: translateX(5px);
+  color: #ffcc00;
+  text-shadow: 0 0 10px #ffcc00, 0 0 20px rgba(255, 204, 0, 0.7);
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.6);
+}
+
+.show {
+  display: flex;
+}
+
+/* --- NEON BUTTON COLORS --- */
+.btn.btn-shop {
+  color: #ff00ff;
+  text-shadow: 0 0 8px #ff00ff;
+}
+.btn.btn-shop:hover { color: #ffcc00; text-shadow: 0 0 10px #ffcc00; }
+.btn.btn-maps {
+  color: #00ff00;
+  text-shadow: 0 0 8px #00ff00;
+}
+.btn.btn-maps:hover { color: #ffcc00; text-shadow: 0 0 10px #ffcc00; }
+.btn.btn-friends {
+  color: #ffcc00;
+  text-shadow: 0 0 8px #ffcc00;
+}
+.btn.btn-friends:hover { color: #ff00ff; text-shadow: 0 0 10px #ff00ff; }
+.btn.btn-transactions {
+  color: #00f2ff;
+  text-shadow: 0 0 8px #00f2ff;
+}
+.btn.btn-transactions:hover { color: #00ff00; text-shadow: 0 0 10px #00ff00; }
+
+/* --- KEYFRAME ANIMATIONS --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); filter: blur(10px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes neonFadeIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 15px rgba(0, 255, 255, 0.7); }
+  50% { transform: scale(1.03); box-shadow: 0 0 25px rgba(0, 255, 255, 0.9); }
+  100% { transform: scale(1); box-shadow: 0 0 15px rgba(0, 255, 255, 0.7); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes neonPulsePink {
+    0% { text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+    50% { text-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff, 0 0 40px rgba(255, 0, 255, 0.5); }
+    100% { text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+}
+@keyframes neonPulseCyan {
+    0% { text-shadow: 0 0 10px #00f2ff, 0 0 20px #00f2ff; }
+    50% { text-shadow: 0 0 15px #00f2ff, 0 0 30px #00f2ff, 0 0 40px rgba(0, 242, 255, 0.5); }
+    100% { text-shadow: 0 0 10px #00f2ff, 0 0 20px #00f2ff; }
+}
+@keyframes neonBackgroundPulse {
+    0% { box-shadow: inset 0 0 30px rgba(0, 255, 255, 0.2); }
+    50% { box-shadow: inset 0 0 40px rgba(255, 0, 255, 0.3); }
+    100% { box-shadow: inset 0 0 30px rgba(0, 255, 255, 0.2); }
+}
+@keyframes formGlow {
+  0% { box-shadow: 0 0 25px #00f2ff, 0 0 50px #ff00ff; }
+  50% { box-shadow: 0 0 30px #ff00ff, 0 0 60px #00f2ff; }
+  100% { box-shadow: 0 0 25px #00f2ff, 0 0 50px #ff00ff; }
+}

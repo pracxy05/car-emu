@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      background: #181821;
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      color: white;
+    }
+    .dashboard-container {
+      max-width: 1160px;
+      margin: 5vh auto 0 auto;
+      padding: 48px 32px 0 32px;
+      background: #1c1c30;
+      border-radius: 2em;
+      box-shadow: 0 0 50px #fd5a5a70;
+      position: relative;
+    }
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+    .search-bar {
+      border-radius: 12px;
+      padding: 13px 19px;
+      font-size: 1.12rem;
+      border: none;
+      background: #23234a;
+      color: #ffd700;
+      box-shadow: 0 0 12px #fd5a5a50 inset;
+      width: 340px;
+    }
+    .profile-link {
+      font-size: 2.1rem;
+      background: #17172a;
+      color: #fd5a5a;
+      border-radius: 50%;
+      padding: 14px;
+      box-shadow: 0px 0px 24px #fd5a5a99;
+      cursor: pointer;
+      margin-left: 20px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .profile-link img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #23234a;
+    }
+    .features-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 26px;
+      justify-content: center;
+      margin-bottom: 25px;
+    }
+    .dashboard-btn {
+      padding: 16px 34px;
+      font-size: 1.13rem;
+      border-radius: 20px;
+      border: none;
+      min-width: 210px;
+      background: linear-gradient(140deg, #fd5a5a 65%, #ffd700 100%);
+      color: #23234a;
+      font-weight: bold;
+      box-shadow: 0 0 18px #ffd70070;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .3s, color .3s, transform .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+    .dashboard-btn:hover {
+      background: linear-gradient(140deg, #ffd700 70%, #fd5a5a 100%);
+      color: #fd5a5a;
+      transform: scale(1.04);
+    }
+    .widget-block, .leaderboard-widget {
+      background: #23234a;
+      color: #ffd700;
+      border-radius: 13px;
+      padding: 17px 10px;
+      min-width: 200px;
+      text-align: center;
+      box-shadow: 0 0 14px #fd5a5a44;
+      margin-bottom: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .widgets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    /* Dialog styles */
+    #menuDialog {
+      display: none;
+      position: fixed;
+      top: 21vh;
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 310px;
+      background: #191934;
+      border-radius: 1.3em;
+      box-shadow: 0 0 44px #fd5a5a53;
+      padding: 34px 30px 24px 30px;
+      z-index: 2001;
+      animation: fadeInMenu .25s;
+    }
+    #menuDialog .close-btn {
+      position: absolute;
+      right: 28px;
+      top: 20px;
+      font-size: 2.1em;
+      color: #ffd700;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color .17s;
+    }
+    #menuDialog .close-btn:hover {
+      color: #fd5a5a;
+    }
+    .menu-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 8px;
+      align-items: stretch;
+    }
+    @keyframes fadeInMenu {
+      from { opacity: 0; transform: translateX(-50%) scale(0.93);}
+      to { opacity: 1; transform: translateX(-50%) scale(1);}
+    }
+    @media (max-width: 900px) {
+      .dashboard-container { padding: 12px 2vw;}
+      .features-row { gap: 14px;}
+      .dashboard-btn { min-width: 120px; font-size: .98rem;}
+      #menuDialog { min-width:220px;padding:24px 8px;}
+    }
+  </style>
+  <script>
+    function openMenuDialog() {
+      document.getElementById("menuDialog").style.display = "block";
+    }
+    function closeMenuDialog() {
+      document.getElementById("menuDialog").style.display = "none";
+    }
+    window.onclick = function(event) {
+      let md = document.getElementById("menuDialog");
+      if(event.target === md) closeMenuDialog();
+    }
+    window.onkeydown = function(e) {
+      if (e.key === "Escape") closeMenuDialog();
+    }
+  </script>
+</head>
+<body>
+  <div class="dashboard-container">
+    <div class="dashboard-header">
+      <input type="text" class="search-bar" placeholder="Search games, races..." />
+      <a href="profile.html" class="profile-link" title="Profile">
+        <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="profile">
+      </a>
+    </div>
+    <div class="features-row">
+      <a href="game3d.html" class="dashboard-btn">🎮 Play 3D Game</a>
+      <a href="transactions.html" class="dashboard-btn">💰 Transactions</a>
+      <a href="index1.html" class="dashboard-btn">🏠 Home</a>
+      <a href="reset-password.html" class="dashboard-btn">🔑 Change Password</a>
+      <a href="friends.html" class="dashboard-btn">👥 Friends</a>
+      <button class="dashboard-btn" onclick="openMenuDialog()">☰ Menu</button>
+    </div>
+    <div class="widgets-row">
+      <div class="widget-block">🌟 Premium Upgrades</div>
+      <div class="leaderboard-widget">
+        🏆 Leaderboard<br />1. RacerX<br />2. SpeedDemon
+      </div>
+      <div class="widget-block">🚗 Latest Race: New York Drift</div>
+    </div>
+  </div>
+  <div class="marquee-footer" aria-label="Game updates marquee" style="position:fixed;bottom:0;left:0;width:100vw; background: #23234a;color:#ffd700; font-size:1.2rem;display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px #ffd70070;height:68px;z-index:10;">
+    <img src="https://pngimg.com/uploads/car/car_PNG1640.png" class="car-marquee" alt="Car traveling" style="animation:carmove 12s linear infinite;width:90px;height:auto;margin-right:24px;" />
+    <marquee scrollamount="12" direction="left" style="width:100%;">
+      <span style="color:#ffd700;"><span style="font-size:1.4em;">🚗</span> Racing Update: Car game gets new track! | <span style="font-size:1.4em;">🏆</span> Top 10 leaderboard update! | <span style="font-size:1.4em;">🏁</span> Join multiplayer rooms today!</span>
+    </marquee>
+  </div>
+  <!-- Menu Dialog -->
+  <div id="menuDialog">
+    <button class="close-btn" onclick="closeMenuDialog()" title="Close">&times;</button>
+    <div class="menu-btns">
+      <a href="maps.html" class="dashboard-btn">🗺️ Custom Maps</a>
+      <a href="shop.html" class="dashboard-btn">🛒 Car Shop</a>
+      <a href="profile.html" class="dashboard-btn">👤 Profile</a>
+      <a href="pay.html" class="dashboard-btn">💳 Pay Now</a>
+    </div>
+  </div>
+</body>
+</html>

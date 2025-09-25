@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>⚡ Neon Car Game | Pay & Play</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    /* ===== Base Styles - NEON THEME ===== */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Electrolize', sans-serif;
+      background: #0d0d1a;
+      color: #00ffff;
+      text-shadow: 0 0 8px #00ffff;
+      overflow: hidden;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Electrolize&display=swap');
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 0;
+      animation: neonBackgroundPulse 8s infinite alternate;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .card {
+      background: rgba(10, 20, 30, 0.7);
+      border-radius: 20px;
+      padding: 20px 30px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.5), 0 0 40px rgba(0, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      animation: fadeIn 1.5s ease-in-out;
+      max-width: 350px;
+      width: 90%;
+      border: 2px solid #00ffff;
+    }
+
+    .title {
+      font-size: 2.8rem;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: #ff00ff;
+      text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border-bottom: 2px solid #ff00ff;
+      padding-bottom: 5px;
+    }
+    
+    .logo-car {
+      display: inline-block;
+      animation: bounce 2s infinite, neonPulsePink 2s infinite alternate;
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      color: #00ff00;
+      font-style: normal;
+      text-shadow: 0 0 8px #00ff00;
+      letter-spacing: 1px;
+    }
+
+    .highlight {
+      color: #ffcc00;
+      font-weight: 700;
+      text-shadow: 0 0 6px #ffcc00, 0 0 10px rgba(255, 204, 0, 0.7);
+    }
+
+    .status-box {
+      background: rgba(0, 255, 0, 0.2);
+      border: 1px solid #00ff00;
+      padding: 8px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #00ff00;
+      text-shadow: 0 0 5px #00ff00;
+      box-shadow: 0 0 8px rgba(0, 255, 0, 0.5);
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease-in-out;
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 12px rgba(0, 255, 255, 0.5);
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0);
+      transition: all 0.3s ease-in-out;
+      pointer-events: none;
+    }
+    .btn:hover::before {
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 25px rgba(255, 255, 255, 0.6);
+    }
+
+    .btn.pay {
+      background: linear-gradient(135deg, #ff00ff, #8e008e);
+      color: #fff;
+      text-shadow: 0 0 5px #fff, 0 0 8px #ff00ff;
+      box-shadow: 0 0 12px rgba(255, 0, 255, 0.7), 0 0 20px rgba(255, 0, 255, 0.5);
+      animation: pulse 2s infinite ease-in-out, neonPulsePink 2s infinite alternate;
+    }
+    .btn.pay:hover { 
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #d400d4, #6a006a);
+      box-shadow: 0 0 15px rgba(255, 0, 255, 1), 0 0 30px rgba(255, 0, 255, 0.8);
+    }
+
+    .btn.play {
+      background: linear-gradient(135deg, #00ffff, #008b8b);
+      color: #fff;
+      text-shadow: 0 0 5px #fff, 0 0 8px #00ffff;
+      box-shadow: 0 0 12px rgba(0, 255, 255, 0.7), 0 0 20px rgba(0, 255, 255, 0.5);
+      animation: pulse 2s infinite ease-in-out, neonPulseCyan 2s infinite alternate;
+    }
+    .btn.play:hover { 
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #00cdcd, #006868);
+      box-shadow: 0 0 15px rgba(0, 255, 255, 1), 0 0 30px rgba(0, 255, 255, 0.8);
+    }
+
+    /* ===== Menu, Login, Dashboard Buttons (Fixed to Top Left) ===== */
+    .top-left-controls {
+      position: fixed;
+      top: 25px;
+      left: 25px;
+      z-index: 10;
+      display: flex;
+      gap: 30px; /* Increased gap */
+      align-items: center;
+    }
+    
+    .dropdown {
+      position: relative;
+    }
+    
+    .btn.menu-btn, .btn.login-btn, .btn.dashboard-btn {
+      padding: 12px 25px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-family: 'Electrolize', sans-serif; /* Added font-family for consistency */
+    }
+    
+    .btn.menu-btn {
+      background: linear-gradient(135deg, #00ff00, #008000);
+      color: #fff;
+      text-shadow: 0 0 5px #fff, 0 0 8px #00ff00;
+      box-shadow: 0 0 12px rgba(0, 255, 0, 0.7);
+    }
+    .btn.menu-btn:hover { 
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #00cc00, #006400);
+      box-shadow: 0 0 15px rgba(0, 255, 0, 1);
+    }
+    
+    .btn.login-btn {
+      background: linear-gradient(135deg, #007bff, #00c6ff);
+      color: #fff;
+      text-shadow: 0 0 5px #fff, 0 0 8px #00ffff;
+      box-shadow: 0 0 12px rgba(0, 255, 255, 0.7);
+    }
+    .btn.login-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #0056b3, #0096d6);
+      box-shadow: 0 0 15px rgba(0, 255, 255, 1);
+    }
+    
+    .btn.dashboard-btn {
+      background: linear-gradient(135deg, #ffcc00, #b38f00);
+      color: #222;
+      text-shadow: none;
+      box-shadow: 0 0 12px rgba(255, 204, 0, 0.7);
+    }
+    .btn.dashboard-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #e0a800, #997300);
+      box-shadow: 0 0 15px rgba(255, 204, 0, 1);
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 110%;
+      left: 0;
+      background: rgba(10, 20, 30, 0.9);
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+      z-index: 11;
+      padding: 10px;
+      min-width: 220px;
+      border-radius: 15px;
+      border: 1px solid #00ffff;
+    }
+
+    .show {
+      display: block !important;
+      animation: neonFadeIn 0.4s ease-in-out;
+    }
+
+    .dropdown-content .buttons {
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 0;
+    }
+
+    .dropdown-content .btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 18px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      background: rgba(50, 60, 70, 0.7);
+      color: #00ffff;
+      text-shadow: 0 0 8px #00ffff;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+    }
+    .dropdown-content .btn:hover {
+        transform: translateX(5px);
+        background: rgba(70, 80, 90, 0.9);
+        color: #ffcc00;
+        text-shadow: 0 0 10px #ffcc00, 0 0 20px rgba(255, 204, 0, 0.7);
+        box-shadow: 0 0 15px rgba(255, 204, 0, 0.6);
+    }
+
+    .btn.btn-shop {
+      color: #ff00ff;
+      text-shadow: 0 0 8px #ff00ff;
+    }
+    .btn.btn-shop:hover { color: #ffcc00; text-shadow: 0 0 10px #ffcc00; }
+    .btn.btn-maps {
+      color: #00ff00;
+      text-shadow: 0 0 8px #00ff00;
+    }
+    .btn.btn-maps:hover { color: #ffcc00; text-shadow: 0 0 10px #ffcc00; }
+    .btn.btn-friends {
+      color: #ffcc00;
+      text-shadow: 0 0 8px #ffcc00;
+    }
+    .btn.btn-friends:hover { color: #ff00ff; text-shadow: 0 0 10px #ff00ff; }
+    .btn.btn-transactions {
+      color: #00ffff;
+      text-shadow: 0 0 8px #00ffff;
+    }
+    .btn.btn-transactions:hover { color: #00ff00; text-shadow: 0 0 10px #00ff00; }
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); filter: blur(10px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    @keyframes neonFadeIn {
+        from { opacity: 0; transform: translateY(10px) scale(0.9); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 15px rgba(0, 255, 255, 0.7); }
+      50% { transform: scale(1.03); box-shadow: 0 0 25px rgba(0, 255, 255, 0.9); }
+      100% { transform: scale(1); box-shadow: 0 0 15px rgba(0, 255, 255, 0.7); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes neonPulsePink {
+        0% { text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+        50% { text-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff, 0 0 40px rgba(255, 0, 255, 0.5); }
+        100% { text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+    }
+    @keyframes neonPulseCyan {
+        0% { text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff; }
+        50% { text-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff, 0 0 40px rgba(0, 255, 255, 0.5); }
+        100% { text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff; }
+    }
+    @keyframes neonBackgroundPulse {
+        0% { background: rgba(0,0,0,0.7); box-shadow: inset 0 0 30px rgba(0, 255, 255, 0.2); }
+        50% { background: rgba(0,0,0,0.8); box-shadow: inset 0 0 40px rgba(255, 0, 255, 0.3); }
+        100% { background: rgba(0,0,0,0.7); box-shadow: inset 0 0 30px rgba(0, 255, 255, 0.2); }
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #00ffff;
+      text-align: center;
+      z-index: 2;
+      position: relative;
+      text-shadow: 0 0 8px #00ffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="wrapper">
+    <div class="card">
+      <h1 class="title">
+        <span class="logo-car">🚘</span> Car Game
+      </h1>
+      <p class="subtitle">Pay <span class="highlight">₹10</span> to play for <span class="highlight">1 hour</span></p>
+
+      <div id="status" class="status-box">⏳ Checking payment...</div>
+
+      <div class="buttons">
+        <button id="payBtn" class="btn pay">💳 Pay ₹10</button>
+        <a id="playBtn" href="game3d.html" class="btn play" style="display:none;">▶ Start Game</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-left-controls">
+    <div class="dropdown">
+      <button id="menuBtn" class="btn menu-btn">☰ Menu</button>
+      <div id="menuContent" class="dropdown-content">
+        <div class="buttons">
+          <a href="shop.html" class="btn btn-shop">
+            🛒 Car Shop
+          </a>
+          <a href="maps.html" class="btn btn-maps">
+            🗺️ Custom Maps
+          </a>
+          <a href="friends.html" class="btn btn-friends">
+            👥 Play with Friends
+          </a>
+          <a href="transactions.html" class="btn btn-transactions">
+            📜 Transactions
+          </a>
+        </div>
+      </div>
+    </div>
+    <a href="signup.html" class="btn login-btn">Login</a>
+    <a href="dashboard.html" class="btn dashboard-btn">Dashboard</a>
+  </div>
+
+  <footer>
+    <p>Made with ❤️ using HTML, CSS, JS, Node & SQLite</p>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script>
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      document.getElementById("menuContent").classList.toggle("show");
+    });
+  </script>
+</body>
+</html>

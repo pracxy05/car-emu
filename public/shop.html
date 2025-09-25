@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>🛒 Car Shop | Neon Theme</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Ensure the futuristic font is available for consistency */
+    @import url('https://fonts.googleapis.com/css2?family=Electrolize&display=swap');
+    
+    body {
+      margin: 0;
+      font-family: 'Electrolize', sans-serif; /* Consistent font */
+      
+      /* --- BACKGROUND REMOVED & NEON BASE APPLIED --- */
+      background: #0d0d1a; /* Very dark background */
+      color: #00ffff; /* Default neon blue text color */
+      text-shadow: 0 0 8px #00ffff;
+      
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .shop-container {
+      background: rgba(10, 20, 30, 0.9); /* Darker, slightly transparent card background */
+      padding: 30px;
+      border-radius: 15px;
+      border: 2px solid #00f2ff; /* Neon blue border */
+      box-shadow: 0 0 25px #ff00ff, 0 0 50px #00f2ff; /* Pink/Cyan glow */
+      text-align: center;
+      width: 90%;
+      max-width: 720px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .title {
+      font-size: 2.5rem; /* Larger, consistent title size */
+      color: #ff00ff; /* Pink neon for title */
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff; /* Pink glow */
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-bottom: 2px solid #ff00ff;
+      padding-bottom: 5px;
+    }
+    
+    .car-display {
+      padding: 20px;
+      border-radius: 15px;
+      background: rgba(20, 30, 40, 0.9); /* Slightly different background for the inner display */
+      margin-bottom: 20px;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+    }
+    
+    .car-name {
+      font-size: 1.8rem;
+      color: #00ffff; /* Cyan neon for car name */
+      font-weight: bold;
+      text-shadow: 0 0 8px #00ffff;
+    }
+    
+    .car-speed { 
+      color: #00ff00; /* Green neon for speed */
+      margin: 6px 0 15px 0; 
+      text-shadow: 0 0 5px #00ff00;
+    }
+    
+    .car-image {
+      width: 300px;
+      height: 180px;
+      margin: 15px auto;
+      background: #000;
+      border-radius: 12px;
+      border: 2px solid #ff00ff; /* Pink border around preview */
+      box-shadow: inset 0 0 10px rgba(255, 0, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+      color: #ffcc00; /* Yellow neon for stats text */
+      text-shadow: 0 0 5px #ffcc00;
+      font-weight: bold;
+    }
+    
+    /* --- NEON BUTTON STYLES (General) --- */
+    .btn {
+      padding: 12px 20px; /* Consistent button padding */
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease-in-out;
+      margin: 5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: none;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+    }
+    
+    .btn-buy { 
+      background: linear-gradient(135deg, #ff00ff, #8e008e); /* Pink/Purple */
+      color: #fff; 
+      box-shadow: 0 0 15px rgba(255, 0, 255, 0.7);
+    }
+    .btn-buy:hover { 
+      background: linear-gradient(135deg, #d400d4, #6a006a); 
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 0, 255, 1);
+    }
+    
+    .btn-selected { 
+      background: linear-gradient(135deg, #00ff00, #008000); /* Green */
+      color: #fff; 
+      box-shadow: 0 0 15px rgba(0, 255, 0, 0.7);
+    }
+    /* Note: If selected, button should be static (no hover/pulse) */
+    
+    .btn-nav { 
+      background: rgba(50, 60, 70, 0.8); /* Dark Gray */
+      color: #00ffff; /* Cyan text */
+      text-shadow: 0 0 5px #00ffff;
+      box-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+    }
+    .btn-nav:hover { 
+      background: rgba(70, 80, 90, 1); 
+      color: #ffcc00; 
+      text-shadow: 0 0 8px #ffcc00;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="shop-container">
+    <h1 class="title">🛒 CAR SHOP</h1>
+
+    <div class="car-display">
+      <div class="car-name" id="carName">Red Racer</div>
+      <div class="car-speed" id="carSpeed">180 KPH</div>
+
+      <div class="car-image">
+        <canvas id="carPreview" width="300" height="180"></canvas>
+      </div>
+
+      <div class="stats">
+        <div>⚡ Speed: <span id="carStatSpeed">4</span>/5</div>
+        <div>🎮 Handling: <span id="carStatHandling">3</span>/5</div>
+        <div>🛑 Brake: <span id="carStatBrake">2</span>/5</div>
+      </div>
+
+      <button id="buyBtn" class="btn btn-buy">Buy ₹100</button>
+
+      <div>
+        <button id="prevBtn" class="btn btn-nav">⬅ PREV</button>
+        <a href="index.html" class="btn btn-nav">🏠 HOME</a>
+        <button id="nextBtn" class="btn btn-nav">NEXT ➡</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.156.1/build/three.min.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>🚗 Car Game - Play</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    html,body { margin:0; height:100%; background:#000; overflow:hidden; }
+    #hud { position: absolute; left: 18px; top: 12px; padding:8px 12px; background: rgba(0,0,0,0.6); color:#fff; border-radius:8px; font-weight:600; z-index:10; }
+    #errorBox {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 60px;
+      background: rgba(200,30,30,0.95);
+      color: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      z-index: 9999;
+      display: none;
+      font-family: monospace;
+      white-space: pre-wrap;
+      max-height: 40vh;
+      overflow: auto;
+    }
+    canvas { display:block; width:100%; height:100%; }
+  </style>
+</head>
+<body>
+  <div id="hud">Session: --</div>
+  <div id="errorBox" role="alert" aria-live="assertive"></div>
+
+  <script>
+    // Quick expiry check
+    const expiry = localStorage.getItem("expiry");
+    if (!expiry) {
+      alert("⚠ Please pay ₹10 to play for 1 hour.");
+      window.location.href = "/";
+    } else if (Date.now() > Number(expiry)) {
+      alert("⏰ Your playtime has expired. Please pay again.");
+      localStorage.removeItem("paid");
+      localStorage.removeItem("expiry");
+      window.location.href = "/";
+    }
+
+    // Basic global error catcher to show any uncaught error
+    window.addEventListener('error', (ev) => {
+      const box = document.getElementById('errorBox');
+      box.style.display = 'block';
+      box.textContent = (ev && ev.error && ev.error.stack) ? ev.error.stack : (ev.message || String(ev));
+      console.error('Captured error', ev);
+    });
+
+    window.addEventListener('unhandledrejection', (ev) => {
+      const box = document.getElementById('errorBox');
+      box.style.display = 'block';
+      box.textContent = ev.reason ? (ev.reason.stack || ev.reason) : 'Unhandled rejection';
+      console.error('Unhandled rejection', ev);
+    });
+  </script>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.156.1/build/three.min.js"></script>
+
+  <!-- your game script -->
+  <script src="/js/game3d.js"></script>
+</body>
+</html>

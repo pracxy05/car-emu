@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>📜 Transactions | Car Game</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    /* Inline styles to override and make the card smaller */
+    body {
+      background: #0d0d1a;
+      font-family: 'Orbitron', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #fff;
+    }
+    .card {
+      max-width: 500px; /* Slightly larger for the wide table */
+      padding: 25px;
+      border: 2px solid #00f2ff;
+      box-shadow: 0 0 25px #ff00ff, 0 0 50px #00f2ff;
+      background: rgba(10, 20, 30, 0.9);
+      text-shadow: 0 0 5px #fff;
+    }
+    .title {
+      font-size: 2.2rem;
+      color: #ff00ff;
+      text-shadow: 0 0 10px #ff00ff, 0 0 20px #00f2ff;
+      margin-bottom: 20px;
+    }
+    .txn-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 0.8rem; /* Reduced table font size */
+    }
+    .txn-table th, .txn-table td {
+      border: 1px solid #00f2ff;
+      padding: 8px; /* Reduced padding */
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 0 3px #fff;
+    }
+    .txn-table th {
+      background: rgba(0, 255, 255, 0.1);
+      color: #00f2ff;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+    .txn-table td:nth-child(4) {
+        font-size: 0.7rem; /* Smaller font for long transaction IDs */
+    }
+    .buttons .btn {
+      font-size: 0.9rem !important;
+      padding: 10px 20px !important;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <h1 class="title">📜 PAYMENT TRANSACTIONS</h1>
+      <table id="txnTable" class="txn-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Amount</th>
+            <th>Time</th>
+            <th>Txn ID</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="buttons">
+        <a href="/" class="btn home">🏠 BACK TO HOME</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function loadTxns() {
+      // (Your original JavaScript function to fetch and display transactions)
+      try {
+        const res = await fetch('/api/transactions');
+        const txns = await res.json();
+        const tbody = document.querySelector("#txnTable tbody");
+        tbody.innerHTML = "";
+
+        if (!txns || txns.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" style="color:#ccc; text-align:center;">No transactions yet</td></tr>`;
+          return;
+        }
+
+        txns.forEach((txn, i) => {
+          const dt = new Date(txn.timestamp).toLocaleString();
+          const row = `<tr>
+            <td>${i + 1}</td>
+            <td>₹${txn.amount}</td>
+            <td>${dt}</td>
+            <td style="font-family:monospace;">${txn.txn_id}</td>
+          </tr>`;
+          tbody.innerHTML += row;
+        });
+      } catch (e) {
+        console.error(e);
+        const tbody = document.querySelector("#txnTable tbody");
+        tbody.innerHTML = `<tr><td colspan="4" style="color:#f66; text-align:center;">Unable to load transactions</td></tr>`;
+      }
+    }
+
+    window.addEventListener('load', loadTxns);
+  </script>
+</body>
+</html>

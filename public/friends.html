@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>👥 Play with Friends</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Inline styles to override and make the card smaller */
+    body {
+      background: #0d0d1a; /* Ensure dark background */
+      font-family: 'Orbitron', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #fff;
+    }
+    .card {
+      max-width: 380px; /* Reduced card size */
+      padding: 30px; /* Reduced card padding */
+      border: 2px solid #00f2ff;
+      box-shadow: 0 0 25px #ff00ff, 0 0 50px #00f2ff;
+      background: rgba(10, 20, 30, 0.9);
+      text-shadow: 0 0 5px #fff;
+    }
+    .title {
+      font-size: 2.2rem; /* Reduced title size */
+      color: #ff00ff;
+      text-shadow: 0 0 10px #ff00ff, 0 0 20px #00f2ff;
+      margin-bottom: 20px;
+    }
+    .status-box, #roomStatus {
+      font-size: 0.9rem; /* Reduced font size */
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #00ff00;
+      color: #00ff00;
+      text-shadow: 0 0 5px #00ff00;
+      background: rgba(0, 255, 0, 0.15);
+    }
+    .input-field {
+      width: calc(100% - 20px);
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 2px solid #00f2ff;
+      background: black;
+      color: #fff;
+      font-size: 1rem;
+      box-shadow: 0px 0px 10px #00f2ff;
+    }
+    .buttons .btn {
+        padding: 10px 15px; /* Reduced button size */
+        font-size: 0.9rem;
+        margin-top: 20px;
+    }
+    .home {
+      font-size: 0.9rem !important; /* Ensure back button is also smaller */
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <h1 class="title">👥 PLAY WITH FRIENDS</h1>
+
+      <div class="status-box">
+        Enter your name and choose to create or join a room.
+      </div>
+
+      <input id="playerName" type="text" placeholder="Your Name" class="input-field" />
+
+      <div class="buttons">
+        <button id="createRoom" class="btn home">➕ CREATE ROOM</button>
+        <button id="joinRoom" class="btn play">🔗 JOIN ROOM</button>
+      </div>
+
+      <div id="roomStatus" class="status-box">No room yet.</div>
+
+      <a href="index.html" class="btn home">⬅ BACK TO MENU</a>
+    </div>
+  </div>
+
+  <script src="js/friends.js"></script>
+</body>
+</html>
